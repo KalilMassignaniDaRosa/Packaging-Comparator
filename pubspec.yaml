@@ -1,0 +1,75 @@
+name: packaging_comparator
+description: AI Image Comparison App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # IA
+  google_generative_ai: ^0.4.6
+
+  # Hardware
+  camera: ^0.10.5+5
+  permission_handler: ^11.0.1
+
+  # Imagens
+  image_picker: ^1.0.7
+  image: ^4.0.0
+  flutter_image_compress: ^2.4.0
+
+  # Comunicacao e Rede  
+  http: ^1.1.0
+  dio: ^5.4.0
+  connectivity_plus: ^7.0.0
+
+  # Gerenciamento de Estado
+  provider: ^6.1.1
+
+  # Sistema de Arquivos
+  shared_preferences: ^2.2.2
+  path_provider: ^2.1.1
+  path: ^1.8.3
+
+  # Utilitarios e Configuracao
+  flutter_dotenv: ^5.1.0
+  package_info_plus: ^9.0.0
+  flutter_native_splash: ^2.4.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+  mocktail: ^1.0.0
+
+# Plugins
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/launcher_foreground.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/launcher_foreground.png"
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: "assets/app_icon.png"
+  android_gravity: center
+  android_12:
+    image: "assets/splash_logo_padded.png"
+    icon_background_color: "#ffffff" 
+    color: "#ffffff"
+  android: true
+  ios: true
+  fullscreen: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - .env
