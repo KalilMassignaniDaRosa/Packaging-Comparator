@@ -2,7 +2,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AIConfig {
   // Modelo
-  static const String model = 'gemini-2.5-flash'; 
+  static const String model = 'gemini-3.6-flash';
   static String get apiKey => dotenv.env['GEMINI_API_KEY'] ?? '';
 
   // Logs

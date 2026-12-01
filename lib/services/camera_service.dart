@@ -20,7 +20,6 @@ class CameraService {
       final XFile? image = await _picker.pickImage(
         source: ImageSource.camera,
         preferredCameraDevice: CameraDevice.rear,
-        imageQuality: 90,
       );
       
       if (image != null) {
@@ -43,16 +42,22 @@ class CameraService {
         'comp_$timestamp.jpg',
       );
 
+      // Garante que o arquivo original esta completo antes de ler
+      if (!await originalFile.exists() || await originalFile.length() == 0) {
+        return originalFile;
+      }
+
       final result = await FlutterImageCompress.compressAndGetFile(
         originalFile.absolute.path,
         filePath,
         quality: 80,
         minWidth: 1080,
         minHeight: 1080,
+        format: CompressFormat.jpeg,
         keepExif: false,
       );
 
-      if (result == null) {
+      if (result == null || await result.length() == 0) {
         return await originalFile.copy(filePath);
       }
 
